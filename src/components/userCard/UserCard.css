@@ -1,0 +1,119 @@
+/* ─── UserCard ─── */
+.ucard {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    cursor: pointer;
+    transition: all 0.22s;
+    position: relative;
+    overflow: hidden;
+}
+
+.ucard::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.ucard:hover {
+    background: var(--card-hover);
+    border-color: var(--border-strong);
+    transform: translateY(-2px);
+}
+.ucard:hover::before {
+    opacity: 1;
+}
+
+/* Top row */
+.card-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 16px;
+}
+
+.card-meta h3 {
+    font-family: "Syne", sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 3px;
+    letter-spacing: -0.3px;
+    color: var(--text);
+}
+.card-meta p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.card-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 14px 0;
+}
+
+/* Info grid */
+.card-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.ci-item {
+    font-size: 11px;
+}
+
+.ci-label {
+    color: var(--muted2);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    margin-bottom: 2px;
+}
+
+.ci-val {
+    color: var(--text);
+    font-size: 12px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Tags */
+.card-tags {
+    display: flex;
+    gap: 6px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+}
+
+.tag {
+    font-size: 10px;
+    padding: 3px 8px;
+    border-radius: 5px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    border: 1px solid;
+}
+
+/* Arrow */
+.card-arrow {
+    position: absolute;
+    bottom: 18px;
+    right: 18px;
+    color: var(--muted2);
+    font-size: 18px;
+    transition:
+        transform 0.2s,
+        color 0.2s;
+}
+.ucard:hover .card-arrow {
+    transform: translate(3px, -3px);
+    color: var(--accent);
+}

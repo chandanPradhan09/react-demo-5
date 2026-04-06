@@ -1,0 +1,266 @@
+/* ─── UserProfile Page ─── */
+.profile-wrapper {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+}
+
+/* Skeleton */
+.skeleton {
+    background: var(--card);
+    border: 1px solid var(--border);
+    animation: shimmer 1.5s infinite;
+}
+@keyframes shimmer {
+    0%,
+    100% {
+        opacity: 0.5;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+/* Error */
+.error-banner {
+    background: #2a1010;
+    border: 1px solid var(--accent3);
+    border-radius: 10px;
+    padding: 14px 20px;
+    color: var(--accent3);
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+/* Hero card */
+.profile-hero {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 36px;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+}
+
+.profile-hero::after {
+    content: "";
+    position: absolute;
+    top: -60px;
+    right: -60px;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--accent) 10%, transparent 70%);
+    opacity: 0.08;
+    pointer-events: none;
+}
+
+.ph-top {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+}
+
+.ph-name h2 {
+    font-family: "Syne", sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: var(--text);
+}
+
+.ph-name .username {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+.ph-name .email-link {
+    color: var(--accent);
+    font-size: 13px;
+    margin-top: 2px;
+}
+
+.badge-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.badge {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 500;
+    border: 1px solid;
+    letter-spacing: 0.3px;
+}
+
+/* Profile grid */
+.profile-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+/* Shared card base */
+.pinfo-card,
+.company-card,
+.posts-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.section-title {
+    font-family: "Syne", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--muted);
+    margin-bottom: 14px;
+}
+
+/* Info rows */
+.pinfo-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+}
+.pinfo-row:last-of-type {
+    border-bottom: none;
+}
+
+.pinfo-icon {
+    font-size: 14px;
+    width: 22px;
+    text-align: center;
+    margin-top: 1px;
+}
+
+.pinfo-data .pl {
+    font-size: 11px;
+    color: var(--muted2);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+.pinfo-data .pv {
+    font-size: 13px;
+    margin-top: 2px;
+    color: var(--text);
+}
+
+.map-coords {
+    font-size: 11px;
+    color: var(--muted2);
+    margin-top: 10px;
+    font-family: monospace;
+}
+
+/* Company card */
+.company-name {
+    font-family: "Syne", sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: var(--text);
+}
+
+.company-catch {
+    font-size: 12px;
+    font-style: italic;
+    color: var(--muted);
+    margin-bottom: 14px;
+}
+
+.company-bs {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+/* Activity bars */
+.activity-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 5px;
+    height: 72px;
+    margin-top: 12px;
+}
+
+.abar {
+    flex: 1;
+    border-radius: 4px 4px 0 0;
+    background: var(--accent);
+    opacity: 0.3;
+    transition: opacity 0.2s;
+    cursor: pointer;
+    min-height: 6px;
+}
+.abar:hover {
+    opacity: 0.75;
+}
+
+/* Posts card — spans full width */
+.posts-card {
+    grid-column: 1 / -1;
+}
+
+.posts-loading,
+.posts-empty {
+    font-size: 13px;
+    color: var(--muted);
+    padding: 8px 0;
+}
+
+.posts-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.post-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    transition: border-color 0.2s;
+}
+.post-item:hover {
+    border-color: var(--border-strong);
+}
+
+.post-title {
+    font-family: "Syne", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 6px;
+    text-transform: capitalize;
+    letter-spacing: -0.2px;
+}
+
+.post-body {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .profile-grid {
+        grid-template-columns: 1fr;
+    }
+    .ph-top {
+        flex-direction: column;
+    }
+}
